@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title>Cesta Certa</title>
+<meta name="theme-color" content="#2F5233">
+<style>
+:root{
+  --basil:#2F5233;
+  --basil-2:#3F6B45;
+  --basil-light:#DCE9D6;
+  --citrus:#D9A62E;
+  --citrus-2:#F0C05A;
+  --terra:#B5533C;
+  --paper:#F6F1E4;
+  --paper-2:#EFE7D2;
+  --card:#FFFDF7;
+  --ink:#22281F;
+  --ink-soft:#5B6156;
+  --line:#DED2B4;
+  --danger:#B5533C;
+  --good:#3F7D4F;
+  --warn:#C98A2C;
+  --radius:16px;
+  --radius-sm:10px;
+  --font-display:Georgia,'Iowan Old Style','Times New Roman',serif;
+  --font-body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:'SF Mono',Consolas,Menlo,monospace;
+  --shadow:0 2px 10px rgba(34,40,31,.08);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  --font-scale:1;
+}
+[data-theme="dark"]{
+  --basil:#7FBF8A;
+  --basil-2:#5C9868;
+  --basil-light:#1E3324;
+  --citrus:#F0C05A;
+  --citrus-2:#F0C05A;
+  --terra:#E08064;
+  --paper:#141C15;
+  --paper-2:#1B241B;
+  --card:#1D251C;
+  --ink:#EDEAD9;
+  --ink-soft:#A9AF9E;
+  --line:#33402F;
+  --danger:#E08064;
+  --good:#7FBF8A;
+  --warn:#F0C05A;
+  --shadow:0 2px 14px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--font-body);font-size:calc(15px * var(--font-scale));
+  -webkit-font-smoothing:antialiased;overscroll-behavior-y:none;
+  transition:background .25s,color .25s;
+}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit;}
+button{cursor:pointer;}
+h1,h2,h3{font-family:var(--font-display);margin:0;}
+#app{max-width:520px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:calc(72px + var(--safe-bottom));}
+.hidden{display:none !important;}
+
+/* ---------- PIN / clock / profile ---------- */
+.pin-screen{position:fixed;inset:0;background:var(--paper);z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;}
+.pin-box{width:100%;max-width:360px;text-align:center}.pin-logo{width:70px;height:70px;border-radius:20px;background:var(--basil);color:#fff;display:flex;align-items:center;justify-content:center;font:700 32px var(--font-display);margin:0 auto 14px}.pin-dots{display:flex;justify-content:center;gap:10px;margin:18px 0}.pin-dot{width:13px;height:13px;border-radius:50%;border:2px solid var(--basil)}.pin-dot.on{background:var(--basil)}.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.pin-pad button{height:58px;border-radius:15px;border:1px solid var(--line);background:var(--card);font-size:21px;font-weight:700}.pin-pad button:active{transform:scale(.96)}
+.user-head{padding:8px 0 12px}.user-head .hello{font-size:13px;color:var(--ink-soft)}.user-head .name{font:700 24px var(--font-display);color:var(--basil)}
+.clock{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:12px;box-shadow:var(--shadow)}.clock b{font-family:var(--font-mono);font-size:18px;color:var(--basil)}
+.price-note{font-size:11.5px;color:var(--ink-soft);margin-top:4px}
+.font-preview{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);margin-top:8px}
+/* ---------- Top bar ---------- */
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);padding:16px 18px 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid transparent;}
+.topbar.scrolled{border-color:var(--line);}
+.brand{display:flex;align-items:center;gap:8px;}
+.brand .logo{width:30px;height:30px;border-radius:8px;background:var(--basil);display:flex;align-items:center;justify-content:center;color:var(--paper);font-family:var(--font-display);font-weight:700;font-size:16px;}
+.brand h1{font-size:19px;color:var(--basil);letter-spacing:.2px;}
+.topbar-actions{display:flex;gap:6px;}
+.icon-btn{width:38px;height:38px;border-radius:50%;border:none;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:var(--shadow);}
+.icon-btn:active{transform:scale(.94);}
+
+/* ---------- Views ---------- */
+.view{padding:6px 18px 24px;}
+
+/* ---------- Cards ---------- */
+.card{background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-bottom:14px;border:1px solid var(--line);}
+.card-flat{background:transparent;box-shadow:none;border:none;padding:0;}
+
+/* ---------- Buttons ---------- */
+.btn{border:none;border-radius:12px;padding:13px 16px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;}
+.btn-primary{background:var(--basil);color:#fff;width:100%;}
+.btn-primary:active{background:var(--basil-2);}
+.btn-secondary{background:var(--basil-light);color:var(--basil);width:100%;}
+[data-theme="dark"] .btn-secondary{color:var(--ink);}
+.btn-ghost{background:transparent;color:var(--ink-soft);border:1px solid var(--line);}
+.btn-danger{background:transparent;color:var(--danger);border:1px solid var(--danger);}
+.btn-citrus{background:var(--citrus);color:#3a2a05;}
+.btn-block{width:100%;}
+.btn-sm{padding:8px 12px;font-size:13px;border-radius:9px;}
+.btn-row{display:flex;gap:10px;}
+.btn-row .btn{flex:1;}
+.btn:disabled{opacity:.45;}
+
+.fab{position:fixed;right:18px;bottom:calc(84px + var(--safe-bottom));width:58px;height:58px;border-radius:50%;background:var(--basil);color:#fff;border:none;font-size:26px;box-shadow:0 6px 18px rgba(47,82,51,.4);z-index:30;display:flex;align-items:center;justify-content:center;}
+.fab:active{transform:scale(.94);}
+
+/* ---------- Bottom nav ---------- */
+.bottomnav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:var(--safe-bottom);z-index:25;max-width:520px;margin:0 auto;}
+.navbtn{flex:1;background:none;border:none;padding:9px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--ink-soft);font-size:10.5px;}
+.navbtn .navicon{font-size:19px;}
+.navbtn.active{color:var(--basil);font-weight:700;}
+
+/* ---------- Progress ---------- */
+.progress-track{height:10px;border-radius:6px;background:var(--paper-2);overflow:hidden;}
+.progress-fill{height:100%;border-radius:6px;background:var(--good);transition:width .3s;}
+.progress-fill.warn{background:var(--warn);}
+.progress-fill.danger{background:var(--danger);}
+
+/* ---------- Forms ---------- */
+.field{margin-bottom:12px;}
+.field label{display:block;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px;font-weight:600;}
+.field input[type=text],.field input[type=number],.field input[type=date],.field select,.field textarea{
+  width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);
+}
+.field textarea{resize:vertical;min-height:56px;}
+.field-row{display:flex;gap:10px;}
+.field-row .field{flex:1;}
+.chip-select{display:flex;flex-wrap:wrap;gap:7px;}
+.chip{padding:7px 12px;border-radius:20px;background:var(--paper-2);border:1px solid var(--line);font-size:12.5px;color:var(--ink-soft);}
+.chip.on{background:var(--basil);color:#fff;border-color:var(--basil);}
+
+/* ---------- List rows ---------- */
+.item-row{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);}
+.item-row:last-child{border-bottom:none;}
+.checkbox{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;}
+.checkbox.checked{background:var(--good);border-color:var(--good);}
+.item-main{flex:1;min-width:0;}
+.item-name{font-weight:600;font-size:14.5px;}
+.item-name.done{text-decoration:line-through;color:var(--ink-soft);}
+.item-sub{font-size:12px;color:var(--ink-soft);margin-top:2px;}
+.item-price{font-size:13px;font-weight:700;color:var(--basil);white-space:nowrap;}
+.fav-star{color:var(--citrus);}
+.pill{font-size:10.5px;padding:2px 8px;border-radius:10px;background:var(--paper-2);color:var(--ink-soft);}
+.pill.hot{background:#F6DCD4;color:var(--terra);}
+[data-theme="dark"] .pill.hot{background:#3a2620;}
+
+.section-title{font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--ink-soft);font-weight:700;margin:18px 4px 8px;}
+.sector-head{display:flex;align-items:center;gap:8px;margin:16px 0 4px;}
+.sector-head .dot{width:8px;height:8px;border-radius:50%;background:var(--citrus);}
+.sector-head span{font-weight:700;font-size:13.5px;}
+.trail{position:relative;padding-left:14px;border-left:2px dotted var(--citrus-2);margin-left:4px;}
+
+/* ---------- Empty state ---------- */
+.empty{text-align:center;padding:38px 20px;color:var(--ink-soft);}
+.empty .emoji{font-size:38px;display:block;margin-bottom:10px;}
+
+/* ---------- Modal / sheet ---------- */
+.overlay{position:fixed;inset:0;background:rgba(20,25,18,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center;}
+.sheet{background:var(--paper);width:100%;max-width:520px;max-height:92vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(24px + var(--safe-bottom));animation:up .22s ease-out;}
+@keyframes up{from{transform:translateY(24px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.sheet-handle{width:38px;height:4px;background:var(--line);border-radius:3px;margin:0 auto 14px;}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.sheet-head h2{font-size:18px;color:var(--basil);}
+
+/* ---------- Toast ---------- */
+#toast{position:fixed;left:50%;bottom:calc(96px + var(--safe-bottom));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:24px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:80;white-space:nowrap;max-width:88vw;overflow:hidden;text-overflow:ellipsis;}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ---------- Home ---------- */
+.budget-card{background:linear-gradient(135deg,var(--basil),var(--basil-2));color:#fff;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);}
+.budget-card .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;}
+.budget-card .amt{font-family:var(--font-display);font-size:24px;}
+.budget-card .amt small{font-size:14px;opacity:.85;font-family:var(--font-body);}
+.budget-card .progress-track{background:rgba(255,255,255,.25);}
+.budget-card .progress-fill{background:var(--citrus-2);}
+.budget-card .meta{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;opacity:.9;}
+.eye-btn{background:rgba(255,255,255,.2);border:none;color:#fff;width:30px;height:30px;border-radius:50%;}
+
+.quickadd{display:flex;gap:8px;margin-top:14px;}
+.quickadd input{flex:1;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);}
+.quickadd button{width:46px;border-radius:12px;background:var(--basil);color:#fff;border:none;font-size:20px;}
+.suggest-row{display:flex;gap:7px;overflow-x:auto;margin-top:9px;padding-bottom:2px;}
+.suggest-chip{white-space:nowrap;background:var(--paper-2);border:1px solid var(--line);padding:6px 12px;border-radius:16px;font-size:12.5px;color:var(--ink-soft);flex-shrink:0;}
+
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.stat-box{background:var(--card);border-radius:var(--radius-sm);padding:12px;border:1px solid var(--line);}
+.stat-box .num{font-family:var(--font-display);font-size:20px;color:var(--basil);}
+.stat-box .lbl{font-size:11px;color:var(--ink-soft);}
+
+/* alert banner */
+.alert{display:flex;gap:10px;align-items:flex-start;background:#F6DCD4;color:#6E3624;padding:12px 14px;border-radius:12px;font-size:13px;margin-bottom:12px;}
+[data-theme="dark"] .alert{background:#3a2620;color:#f0c4b6;}
+.alert.warn{background:#F5E7C6;color:#6E4E10;}
+[data-theme="dark"] .alert.warn{background:#3a3016;color:#f0dca6;}
+
+/* tabs */
+.tabbar{display:flex;gap:6px;background:var(--paper-2);padding:4px;border-radius:12px;margin-bottom:14px;}
+.tabbtn{flex:1;padding:9px 4px;border:none;background:transparent;border-radius:9px;font-size:12.5px;font-weight:600;color:var(--ink-soft);}
+.tabbtn.active{background:var(--card);color:var(--basil);box-shadow:var(--shadow);}
+
+canvas{width:100%;display:block;}
+
+/* switch */
+.switch-row{display:flex;justify-content:space-between;align-items:center;padding:11px 2px;border-bottom:1px solid var(--line);}
+.switch-row:last-child{border-bottom:none;}
+.switch{width:44px;height:26px;border-radius:14px;background:var(--line);position:relative;border:none;flex-shrink:0;}
+.switch.on{background:var(--basil);}
+.switch .knob{width:20px;height:20px;border-radius:50%;background:#fff;position:absolute;top:3px;left:3px;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3);}
+.switch.on .knob{left:21px;}
+
+.listrow{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line);}
+.listrow:last-child{border-bottom:none;}
+.listrow .ico{width:42px;height:42px;border-radius:11px;background:var(--basil-light);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;}
+.listrow .info{flex:1;min-width:0;}
+.listrow .info b{font-size:14.5px;}
+.listrow .info .sub{font-size:12px;color:var(--ink-soft);}
+
+.menu-list .menuitem{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line);}
+.menu-list .menuitem:last-child{border-bottom:none;}
+.menu-list .menuitem .mi{width:32px;text-align:center;font-size:18px;}
+.menu-list .menuitem span{flex:1;font-size:14.5px;}
+.menu-list .menuitem .chev{color:var(--ink-soft);}
+
+.photo-thumb{width:100%;max-height:160px;object-fit:cover;border-radius:12px;margin-top:8px;}
+.barcode-box{display:flex;gap:8px;}
+.barcode-box input{flex:1;}
+
+.calc-display{background:var(--ink);color:var(--paper);border-radius:12px;padding:16px;text-align:right;font-family:var(--font-mono);font-size:26px;margin-bottom:12px;word-break:break-all;min-height:64px;}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.calc-grid button{padding:16px 0;border-radius:12px;border:none;background:var(--card);border:1px solid var(--line);font-size:17px;font-weight:600;}
+.calc-grid button.op{background:var(--basil-light);color:var(--basil);}
+.calc-grid button.eq{background:var(--basil);color:#fff;}
+
+.rank{display:flex;align-items:center;gap:10px;padding:9px 0;}
+.rank .n{width:20px;text-align:center;font-weight:700;color:var(--ink-soft);font-size:12px;}
+.rank .bar-wrap{flex:1;}
+.rank .bar-bg{height:8px;background:var(--paper-2);border-radius:5px;overflow:hidden;}
+.rank .bar-fill{height:100%;background:var(--basil);border-radius:5px;}
+.rank .lbl{display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;}
+
+.search-bar{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:14px;}
+.search-bar input{border:none;background:none;flex:1;outline:none;}
+
+a.link{color:var(--basil);text-decoration:none;font-weight:600;}
+.small-note{font-size:11.5px;color:var(--ink-soft);margin-top:6px;}
+.divider{height:1px;background:var(--line);margin:14px 0;}
+</style>
+</head>
+<body>
+<div id="pin-screen" class="pin-screen hidden">
+  <div class="pin-box">
+    <div class="pin-logo">C</div><h1 style="color:var(--basil);font-size:26px">Cesta Certa</h1>
+    <p id="pin-message" style="color:var(--ink-soft)">Digite seu PIN para entrar</p>
+    <div class="pin-dots" id="pin-dots"></div>
+    <div class="pin-pad">
+      <button onclick="pinKey('1')">1</button><button onclick="pinKey('2')">2</button><button onclick="pinKey('3')">3</button>
+      <button onclick="pinKey('4')">4</button><button onclick="pinKey('5')">5</button><button onclick="pinKey('6')">6</button>
+      <button onclick="pinKey('7')">7</button><button onclick="pinKey('8')">8</button><button onclick="pinKey('9')">9</button>
+      <button onclick="pinClear()">⌫</button><button onclick="pinKey('0')">0</button><button onclick="pinSubmit()">✓</button>
+    </div>
+    <button class="btn btn-ghost btn-block" style="margin-top:12px" id="pin-forgot-btn" onclick="pinForgot()">Esqueci o PIN</button>
+  </div>
+</div>
+
+<!-- Splash: nome do app -->
+<div id="splash" class="pin-screen hidden">
+  <div class="pin-box">
+    <div class="pin-logo" style="width:80px;height:80px;font-size:36px;border-radius:22px;">C</div>
+    <h1 style="color:var(--basil);font-size:28px;margin:8px 0 4px">Cesta Certa</h1>
+    <p style="color:var(--ink-soft);font-size:14px;margin:0 0 22px">Sua lista de compras, 100% offline</p>
+    <button class="btn btn-primary btn-block" onclick="startOnboardingFlow()">Começar</button>
+  </div>
+</div>
+
+<!-- Onboarding: saudação + nome + PIN -->
+<div id="onboard" class="view hidden" style="padding-top:8vh;">
+  <div style="text-align:center;margin-bottom:18px;">
+    <div style="width:56px;height:56px;border-radius:16px;background:var(--basil);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:26px;margin:0 auto 12px;">C</div>
+    <h1 style="font-size:22px;color:var(--basil);" id="ob-title">Olá!</h1>
+    <p style="color:var(--ink-soft);font-size:14px;margin-top:6px;" id="ob-subtitle">Vamos configurar seu perfil</p>
+  </div>
+  <div class="card" id="ob-step-name">
+    <div class="field">
+      <label>Como podemos te chamar?</label>
+      <input type="text" id="ob-username" placeholder="Ex: Maria" autocomplete="name">
+    </div>
+    <button class="btn btn-primary btn-block" onclick="obGoToPin()">Continuar</button>
+  </div>
+  <div class="card hidden" id="ob-step-pin">
+    <p style="font-size:13px;color:var(--ink-soft);margin:0 0 12px;">Crie um PIN de 4 dígitos para proteger seus dados neste aparelho.</p>
+    <div class="pin-dots" id="ob-pin-dots" style="margin:12px 0"></div>
+    <div class="pin-pad">
+      <button type="button" onclick="obPinKey('1')">1</button><button type="button" onclick="obPinKey('2')">2</button><button type="button" onclick="obPinKey('3')">3</button>
+      <button type="button" onclick="obPinKey('4')">4</button><button type="button" onclick="obPinKey('5')">5</button><button type="button" onclick="obPinKey('6')">6</button>
+      <button type="button" onclick="obPinKey('7')">7</button><button type="button" onclick="obPinKey('8')">8</button><button type="button" onclick="obPinKey('9')">9</button>
+      <button type="button" onclick="obPinClear()">⌫</button><button type="button" onclick="obPinKey('0')">0</button><button type="button" onclick="obPinConfirm()">✓</button>
+    </div>
+    <p id="ob-pin-msg" style="text-align:center;font-size:13px;color:var(--ink-soft);margin-top:10px;">Digite o PIN</p>
+  </div>
+</div>
+
+<div id="app">
+
+  <!-- ============ HOME ============ -->
+  <div id="view-home" class="view hidden">
+    <div class="topbar" id="topbar">
+      <div class="brand"><div class="logo">C</div><h1>Cesta Certa</h1></div>
+      <div class="topbar-actions">
+        <button class="icon-btn" onclick="openSearch()">🔍</button>
+        <button class="icon-btn" onclick="toggleThemeQuick()" title="Alternar tema">🌗</button>
+      </div>
+    </div>
+    <div id="clock" class="clock"><span>🕐</span><b id="clock-time">00:00:00</b></div>
+    <div id="home-content"></div>
+  </div>
+
+  <!-- ============ LISTAS ============ -->
+  <div id="view-lists" class="view hidden">
+    <div class="topbar"><div class="brand"><h1>📋 Minhas listas</h1></div>
+      <button class="icon-btn" onclick="openNewListSheet()">➕</button>
+    </div>
+    <div id="lists-content"></div>
+  </div>
+
+  <!-- ============ LISTA DETALHE ============ -->
+  <div id="view-listdetail" class="view hidden">
+    <div class="topbar">
+      <button class="icon-btn" onclick="goTo('lists')">←</button>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btn-supermode" onclick="toggleSupermode()">🏪</button>
+        <button class="icon-btn" onclick="openListMenu()">⋯</button>
+      </div>
+    </div>
+    <div id="listdetail-content"></div>
+  </div>
+
+  <!-- ============ ESTATÍSTICAS ============ -->
+  <div id="view-stats" class="view hidden">
+    <div class="topbar"><div class="brand"><h1>📊 Estatísticas</h1></div></div>
+    <div id="stats-content"></div>
+  </div>
+
+  <!-- ============ PRODUTOS ============ -->
+  <div id="view-products" class="view hidden">
+    <div class="topbar"><div class="brand"><h1>🏷️ Produtos</h1></div>
+      <button class="icon-btn" onclick="openProductForm()">➕</button>
+    </div>
+    <div id="products-content"></div>
+  </div>
+
+  <!-- ============ CONFIGURAÇÕES ============ -->
+  <div id="view-settings" class="view hidden">
+    <div class="topbar"><div class="brand"><h1>⚙️ Configurações</h1></div></div>
+    <div id="settings-content"></div>
+  </div>
+
+  <!-- ============ SUBPÁGINAS (mercados / estoque / metas) ============ -->
+  <div id="view-sub" class="view hidden">
+    <div class="topbar">
+      <button class="icon-btn" onclick="goTo(subReturnTab||'settings')">←</button>
+      <div class="brand"><h1 id="sub-title">—</h1></div>
+      <button class="icon-btn" id="sub-add-btn" onclick="subAddAction&&subAddAction()">➕</button>
+    </div>
+    <div id="sub-content"></div>
+  </div>
+
+  <button class="fab" id="fab" onclick="fabAction()">➕</button>
+
+  <div class="bottomnav">
+    <button class="navbtn" data-tab="home" onclick="goTo('home')"><span class="navicon">🏠</span>Início</button>
+    <button class="navbtn" data-tab="lists" onclick="goTo('lists')"><span class="navicon">📋</span>Listas</button>
+    <button class="navbtn" data-tab="stats" onclick="goTo('stats')"><span class="navicon">📊</span>Stats</button>
+    <button class="navbtn" data-tab="products" onclick="goTo('products')"><span class="navicon">🏷️</span>Produtos</button>
+    <button class="navbtn" data-tab="settings" onclick="goTo('settings')"><span class="navicon">⚙️</span>Ajustes</button>
+  </div>
+
+  <div id="toast"></div>
+</div>
+
+<script>
+/* =========================================================================
+   CESTA CERTA — app de lista de compras 100% offline
+   Armazenamento: localStorage (chave única, JSON)
+   ========================================================================= */
+
+const STORE_KEY = 'cestaCerta_v2';
+let state = null;
+let currentTab = 'home';
+let currentListId = null;
+let subReturnTab = 'settings';
+let subAddAction = null;
+let calcExpr = '';
+
+/* ---------------- Taxonomia de categorias (pt-BR) + ordem de setor (trilha) ---------------- */
+const CATEGORY_ORDER = [
+  'Hortifruti','Padaria','Açougue','Peixaria','Frios e Laticínios',
+  'Mercearia','Grãos e Massas','Enlatados e Molhos','Bebidas',
+  'Congelados','Higiene Pessoal','Limpeza','Bebê','Pet','Farmácia','Outros'
+];
+const CATEGORY_ICON = {
+  'Hortifruti':'🥬','Padaria':'🥖','Açougue':'🥩','Peixaria':'🐟','Frios e Laticínios':'🧀',
+  'Mercearia':'🥫','Grãos e Massas':'🍚','Enlatados e Molhos':'🥫','Bebidas':'🥤',
+  'Congelados':'🧊','Higiene Pessoal':'🧴','Limpeza':'🧹','Bebê':'🍼','Pet':'🐾','Farmácia':'💊','Outros':'🛍️'
+};
+const KEYWORD_MAP = {
+  'Hortifruti':['banana','maçã','maca','tomate','batata','cebola','alface','cenoura','laranja','limão','limao','uva','abacate','abacaxi','pepino','pimentão','pimentao','couve','brócolis','brocolis','morango','mamão','mamao','melancia','manga','alho','chuchu','beterraba','repolho','vagem','ervilha','milho verde','coentro','salsa','cebolinha'],
+  'Padaria':['pão','pao','baguete','croissant','bolo','rosca','torrada','sonho','pão de forma','pao de forma','pão francês','pao frances'],
+  'Açougue':['carne','frango','peito de frango','coxa','sobrecoxa','linguiça','linguica','bacon','picanha','alcatra','costela','moída','moida','bisteca','file','filé','peru','lombo'],
+  'Peixaria':['peixe','tilápia','tilapia','salmão','salmao','camarão','camarao','sardinha','atum fresco','bacalhau'],
+  'Frios e Laticínios':['leite','queijo','iogurte','manteiga','margarina','requeijão','requeijao','presunto','mussarela','muçarela','nata','creme de leite','achocolatado pronto','coalhada'],
+  'Mercearia':['açúcar','acucar','sal','óleo','oleo','farinha','fermento','café','cafe','vinagre','tempero','molho shoyu','azeite','maionese','mel','chá','cha'],
+  'Grãos e Massas':['arroz','feijão','feijao','macarrão','macarrao','lentilha','grão de bico','grao de bico','aveia','quinoa','espaguete'],
+  'Enlatados e Molhos':['molho de tomate','extrato de tomate','milho em conserva','ervilha em lata','atum lata','sardinha lata','azeitona','picles','ketchup','mostarda'],
+  'Bebidas':['água','agua','suco','refrigerante','cerveja','vinho','energético','energetico','chá pronto','cha pronto','água com gás','agua com gas'],
+  'Congelados':['sorvete','lasanha congelada','nuggets','batata congelada','polpa de fruta','hambúrguer','hamburguer congelado'],
+  'Higiene Pessoal':['sabonete','shampoo','condicionador','pasta de dente','creme dental','desodorante','absorvente','papel higiênico','papel higienico','fio dental','aparelho de barbear'],
+  'Limpeza':['detergente','sabão em pó','sabao em po','amaciante','água sanitária','agua sanitaria','desinfetante','esponja','saco de lixo','multiuso','álcool','alcool','veja'],
+  'Bebê':['fralda','lenço umedecido','lenco umedecido','papinha','leite em pó infantil'],
+  'Pet':['ração','racao','areia de gato','petisco pet'],
+  'Farmácia':['dipirona','paracetamol','curativo','álcool em gel','alcool em gel','vitamina']
+};
+
+function guessCategory(name){
+  const n = name.toLowerCase();
+  for(const cat in KEYWORD_MAP){
+    for(const kw of KEYWORD_MAP[cat]){
+      if(n.includes(kw)) return cat;
+    }
+  }
+  // check user products/history first-match too
+  const p = state.products.find(pr=>pr.name.toLowerCase()===n);
+  if(p && p.category) return p.category;
+  return 'Outros';
+}
+
+/* ---------------- Persistência ---------------- */
+function defaultState(){
+  return {
+    onboarded:false,
+    settings:{theme:'auto',hideValues:false,fontScale:1,userName:'',pin:'',fontFamily:'system'},
+    products:[],       // {id,name,category,unit,brand,barcode,favorite,timesBought,lastPrice,lastBought}
+    customCategories:[],
+    markets:[],        // {id,name}
+    lists:[],          // {id,name,marketId,budget,createdAt,status,items:[]}
+    history:[],        // {id,listId,name,marketId,marketName,date,total,itemsCount,boughtCount}
+    priceHistory:{},   // productNameLower: [{date,price,marketId}]
+    stock:[],          // {id,name,category,qty,unit,minQty}
+    goals:[]           // {id,name,target,current,deadline}
+  };
+}
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    state = raw ? JSON.parse(raw) : defaultState();
+    // fill any missing keys (upgrades)
+    const d = defaultState();
+    for(const k in d){ if(!(k in state)) state[k]=d[k]; }
+  }catch(e){ state = defaultState(); }
+}
+function save(){ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function todayISO(){ return new Date().toISOString().slice(0,10); }
+function fmtDate(iso){ if(!iso) return ''; const [y,m,d]=iso.split('-'); return `${d}/${m}/${y}`; }
+function money(v){
+  if(state.settings.hideValues) return 'R$ ••••';
+  v = Number(v)||0;
+  return 'R$ ' + v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function toast(msg){
+  const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+/* ---------------- Tema ---------------- */
+function resolveTheme(){
+  let t = state.settings.theme || 'auto';
+  if(t === 'auto'){
+    // preferência do sistema, com fallback por horário
+    if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
+    if(window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) return 'light';
+    const h = new Date().getHours();
+    return (h >= 19 || h < 7) ? 'dark' : 'light';
+  }
+  return t === 'dark' ? 'dark' : 'light';
+}
+function applyTheme(){
+  const t = resolveTheme();
+  document.documentElement.setAttribute('data-theme', t);
+  // meta theme-color (barra do navegador / PWA)
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute('content', t === 'dark' ? '#141C15' : '#2F5233');
+  // escala de fonte
+  document.documentElement.style.setProperty('--font-scale', state.settings.fontScale || 1);
+  // família de fonte
+  const fonts = {
+    system: '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif',
+    serif: 'Georgia,"Iowan Old Style","Times New Roman",serif',
+    mono: 'ui-monospace,SFMono-Regular,Consolas,Menlo,monospace',
+    rounded: '"Trebuchet MS",Arial,sans-serif',
+    humanist: '"Gill Sans","Segoe UI",sans-serif'
+  };
+  const ff = fonts[state.settings.fontFamily] || fonts.system;
+  document.documentElement.style.setProperty('--font-body', ff);
+  document.body.style.fontFamily = ff;
+  // atualiza preview se existir
+  const prev = document.getElementById('font-preview');
+  if(prev) prev.style.fontFamily = ff;
+}
+function toggleThemeQuick(){
+  const order = ['light','dark','auto'];
+  let i = order.indexOf(state.settings.theme || 'auto');
+  state.settings.theme = order[(i + 1) % 3];
+  save();
+  applyTheme();
+  // re-render da tela atual para cores de gráficos etc.
+  if(currentTab === 'home') renderHome();
+  else if(currentTab === 'stats') renderStats();
+  else if(currentTab === 'settings') renderSettings();
+  toast('Tema: ' + (state.settings.theme === 'auto' ? 'Automático' : state.settings.theme === 'dark' ? 'Escuro' : 'Claro'));
+}
+
+/* ---------------- Navegação ---------------- */
+function goTo(tab){
+  currentTab = tab;
+  document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden'));
+  document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+  document.getElementById('fab').classList.remove('hidden');
+  if(tab==='home'){ document.getElementById('view-home').classList.remove('hidden'); renderHome(); }
+  if(tab==='lists'){ document.getElementById('view-lists').classList.remove('hidden'); renderLists(); }
+  if(tab==='listdetail'){ document.getElementById('view-listdetail').classList.remove('hidden'); document.getElementById('fab').classList.add('hidden'); renderListDetail(); }
+  if(tab==='stats'){ document.getElementById('view-stats').classList.remove('hidden'); renderStats(); }
+  if(tab==='products'){ document.getElementById('view-products').classList.remove('hidden'); renderProducts(); }
+  if(tab==='settings'){ document.getElementById('view-settings').classList.remove('hidden'); renderSettings(); }
+  if(tab==='sub'){ document.getElementById('view-sub').classList.remove('hidden'); document.getElementById('fab').classList.add('hidden'); }
+  window.scrollTo(0,0);
+}
+function fabAction(){
+  if(currentTab==='home' || currentTab==='lists'){ openNewListSheet(); }
+  else if(currentTab==='stats'){ goTo('lists'); }
+  else if(currentTab==='products'){ openProductForm(); }
+  else if(currentTab==='settings'){ goTo('lists'); }
+}
+
+/* =========================================================================
+   HOME
+   ========================================================================= */
+function getOpenList(){
+  return state.lists.find(l=>l.status==='open') || null;
+}
+function listTotals(list){
+  let est=0, paid=0, bought=0;
+  list.items.forEach(it=>{
+    est += Number(it.estPrice||0) * Number(it.qty||1);
+    if(it.bought){ paid += Number(it.paidPrice||it.estPrice||0) * Number(it.qty||1); bought++; }
+  });
+  return {est,paid,bought,total:list.items.length};
+}
+function renderHome(){
+  const el = document.getElementById('home-content');
+  const list = getOpenList();
+  let html = '';
+  const userName=state.settings.userName||'amigo';
+  html += `<div class="user-head"><div class="hello">${getGreeting()},</div><div class="name">${escapeHtml(userName)}! 👋</div></div>`;
+
+  // low stock alert
+  const lowStock = state.stock.filter(s=>Number(s.qty)<=Number(s.minQty));
+  if(lowStock.length){
+    html += `<div class="alert warn">⚠️ <div><b>${lowStock.length} item(ns)</b> do estoque estão acabando: ${lowStock.slice(0,3).map(s=>s.name).join(', ')}${lowStock.length>3?'…':''}. <a class="link" onclick="openStock()">Ver estoque</a></div></div>`;
+  }
+
+  if(!list){
+    html += `<div class="empty"><span class="emoji">🧺</span><b>Nenhuma lista aberta</b><p>Crie uma nova lista para começar suas compras.</p></div>
+    <button class="btn btn-primary btn-block" onclick="openNewListSheet()">➕ Nova lista</button>`;
+    el.innerHTML = html;
+    renderFavoritesRow();
+    return;
+  }
+
+  const t = listTotals(list);
+  const budget = Number(list.budget||0);
+  const pct = budget>0 ? Math.min(100, Math.round((t.paid||t.est)/budget*100)) : 0;
+  const cls = pct>=100?'danger':pct>=80?'warn':'';
+  const over = budget>0 && (t.paid||t.est) > budget;
+
+  html += `
+  <div class="budget-card">
+    <div class="top">
+      <div><div style="font-size:12px;opacity:.85;">${escapeHtml(list.name)}</div>
+      <div class="amt">${money(t.paid||t.est)} <small>${budget>0?'/ '+money(budget):'estimado'}</small></div></div>
+      <button class="eye-btn" onclick="toggleHideValues()">${state.settings.hideValues?'🙈':'👁️'}</button>
+    </div>
+    ${budget>0?`<div class="progress-track"><div class="progress-fill ${cls}" style="width:${pct}%"></div></div>`:''}
+    <div class="meta"><span>${t.bought}/${t.total} comprados</span><span>${budget>0?pct+'%':''}</span></div>
+  </div>
+  ${over?`<div class="alert" style="margin-top:12px;">🔴 Atenção: orçamento excedido em ${money((t.paid||t.est)-budget)}</div>`:''}
+
+  <div class="quickadd">
+    <input type="text" id="quickadd-input" placeholder="Adicionar produto... (ex: Arroz 5kg)" onkeydown="if(event.key==='Enter')quickAdd()">
+    <button onclick="quickAdd()">➕</button>
+  </div>
+  ${renderSuggestRow()}
+
+  <div class="stat-grid" style="margin-top:16px;">
+    <div class="stat-box"><div class="num">${t.total}</div><div class="lbl">itens na lista</div></div>
+    <div class="stat-box"><div class="num">${t.bought}</div><div class="lbl">já comprados</div></div>
+  </div>
+
+  <button class="btn btn-secondary btn-block" style="margin-top:14px;" onclick="openList('${list.id}')">🛒 Continuar compra</button>
+  `;
+  el.innerHTML = html;
+  renderFavoritesRow();
+}
+function renderSuggestRow(){
+  const freq = [...state.products].filter(p=>p.timesBought>0).sort((a,b)=>b.timesBought-a.timesBought).slice(0,6);
+  if(!freq.length) return '';
+  return `<div class="suggest-row">${freq.map(p=>`<div class="suggest-chip" onclick="quickAddProduct('${p.id}')">+ ${escapeHtml(p.name)}</div>`).join('')}</div>`;
+}
+function renderFavoritesRow(){}
+function toggleHideValues(){ state.settings.hideValues=!state.settings.hideValues; save(); renderHome(); }
+
+function ensureOpenList(){
+  let list = getOpenList();
+  if(!list){
+    list = { id:uid(), name:'Lista '+fmtDate(todayISO()), marketId:null, budget:0, createdAt:todayISO(), status:'open', items:[] };
+    state.lists.unshift(list); save();
+  }
+  return list;
+}
+function parseQuickAdd(text){
+  // ex: "Arroz 5 kg", "2 Leite", "Banana 1kg", "Café"
+  text = text.trim();
+  let qty=1, unit='un', name=text;
+  let m = text.match(/^(.*?)[,\s]+(\d+[.,]?\d*)\s*(kg|g|l|ml|un|und|unid|pct|cx|dz)?\s*$/i);
+  if(m && m[1].trim()){ name=m[1].trim(); qty=parseFloat(m[2].replace(',','.'))||1; unit=(m[3]||'un').toLowerCase(); }
+  else{
+    m = text.match(/^(\d+[.,]?\d*)\s*(kg|g|l|ml|un|und|unid|pct|cx|dz)?\s+(.*)$/i);
+    if(m){ qty=parseFloat(m[1].replace(',','.'))||1; unit=(m[2]||'un').toLowerCase(); name=m[3].trim(); }
+  }
+  unit = unit.replace('und','un').replace('unid','un');
+  return {name, qty, unit};
+}
+function quickAdd(){
+  const inp = document.getElementById('quickadd-input');
+  const raw = inp.value.trim();
+  if(!raw) return;
+  const {name,qty,unit} = parseQuickAdd(raw);
+  addItemToOpenList({name, qty, unit});
+  inp.value='';
+}
+function quickAddProduct(productId){
+  const p = state.products.find(x=>x.id===productId);
+  if(!p) return;
+  addItemToOpenList({name:p.name, qty:1, unit:p.unit||'un', productId:p.id, category:p.category, brand:p.brand, estPrice:p.lastPrice||0});
+}
+function addItemToOpenList(data){
+  const list = ensureOpenList();
+  const category = data.category || guessCategory(data.name);
+  const existing = list.items.find(i=>i.name.toLowerCase()===data.name.toLowerCase() && !i.bought);
+  if(existing){ existing.qty = Number(existing.qty)+Number(data.qty||1); save(); toast('Quantidade atualizada'); }
+  else{
+    list.items.push({
+      id:uid(), name:data.name, qty:data.qty||1, unit:data.unit||'un', category,
+      brand:data.brand||'', productId:data.productId||null, estPrice:data.estPrice||0, paidPrice:0,
+      note:'', priority:false, favorite:false, bought:false, barcode:'', photo:'', addedAt:Date.now()
+    });
+    save();
+    toast('✓ '+data.name+' adicionado');
+  }
+  if(currentTab==='home') renderHome();
+  if(currentTab==='listdetail') renderListDetail();
+}
+
+/* =========================================================================
+   LISTAS (gestão de múltiplas listas)
+   ========================================================================= */
+function renderLists(){
+  const el = document.getElementById('lists-content');
+  if(!state.lists.length){
+    el.innerHTML = `<div class="empty"><span class="emoji">📋</span><b>Nenhuma lista ainda</b><p>Toque em ➕ para criar sua primeira lista.</p></div>`;
+    return;
+  }
+  const open = state.lists.filter(l=>l.status==='open');
+  const closed = state.lists.filter(l=>l.status==='archived');
+  let html='';
+  if(open.length){
+    html += `<div class="section-title">Abertas</div><div class="card">`;
+    open.forEach(l=>{ html += listRowHtml(l); });
+    html += `</div>`;
+  }
+  if(closed.length){
+    html += `<div class="section-title">Arquivadas</div><div class="card">`;
+    closed.forEach(l=>{ html += listRowHtml(l); });
+    html += `</div>`;
+  }
+  el.innerHTML = html;
+}
+function listRowHtml(l){
+  const t = listTotals(l);
+  const market = state.markets.find(m=>m.id===l.marketId);
+  return `<div class="listrow" onclick="openList('${l.id}')">
+    <div class="ico">🧺</div>
+    <div class="info"><b>${escapeHtml(l.name)}</b>
+      <div class="sub">${t.total} itens · ${money(l.budget?Math.min(t.paid||t.est,999999):t.est)}${market?' · '+escapeHtml(market.name):''}</div>
+    </div>
+    <div class="pill">${l.status==='open'?'Aberta':'Arquivada'}</div>
+  </div>`;
+}
+function openList(id){ currentListId=id; goTo('listdetail'); }
+function openNewListSheet(){
+  const marketOpts = state.markets.map(m=>`<option value="${escapeAttr(m.name)}">${escapeHtml(m.name)}</option>`).join('');
+  showSheet('Nova lista', `
+    <div class="field"><label>Nome da lista</label><input type="text" id="nl-name" placeholder="Ex: Compras da semana" value="Lista ${fmtDate(todayISO())}"></div>
+    <div class="field"><label>Nome do supermercado</label>
+      <input type="text" id="nl-market-name" list="nl-market-list" placeholder="Ex: Supermercado Bom Preço" autocomplete="off">
+      <datalist id="nl-market-list">${marketOpts}</datalist>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Orçamento (R$)</label><input type="number" id="nl-budget" placeholder="0,00" inputmode="decimal"></div>
+      <div class="field"><label>Data da compra</label><input type="date" id="nl-date" value="${todayISO()}"></div>
+    </div>
+    <div class="small-note">O supermercado será salvo automaticamente para comparações futuras.</div>
+    <button class="btn btn-primary btn-block" onclick="createList()">Criar lista</button>
+  `);
+}
+function createList(){
+  const name = document.getElementById('nl-name').value.trim() || 'Nova lista';
+  const budget = parseFloat((document.getElementById('nl-budget').value || '').replace(',','.')) || 0;
+  const marketName = (document.getElementById('nl-market-name').value || '').trim();
+  const purchaseDate = document.getElementById('nl-date').value || todayISO();
+  let marketId = null;
+  if(marketName){
+    let m = state.markets.find(x => x.name.toLowerCase() === marketName.toLowerCase());
+    if(!m){
+      m = { id: uid(), name: marketName };
+      state.markets.push(m);
+    }
+    marketId = m.id;
+  }
+  const list = { id: uid(), name, marketId, budget, createdAt: todayISO(), purchaseDate, status: 'open', items: [] };
+  state.lists.unshift(list);
+  save();
+  closeSheet();
+  currentListId = list.id;
+  goTo('listdetail');
+  toast('Lista criada' + (marketName ? ' · ' + marketName : ''));
+}
+function openListMenu(){
+  const list = state.lists.find(l=>l.id===currentListId);
+  if(!list) return;
+  showSheet('Opções da lista', `
+    <div class="menu-list">
+      <div class="menuitem" onclick="closeSheet();renameList()"><div class="mi">✏️</div><span>Renomear</span></div>
+      <div class="menuitem" onclick="closeSheet();openBudgetSheet()"><div class="mi">💰</div><span>Definir orçamento</span></div>
+      <div class="menuitem" onclick="closeSheet();duplicateList()"><div class="mi">🔄</div><span>Duplicar lista</span></div>
+      ${list.status==='open'?`<div class="menuitem" onclick="closeSheet();finalizeList()"><div class="mi">✅</div><span>Finalizar compra</span></div>`:''}
+      ${list.status==='open'?`<div class="menuitem" onclick="closeSheet();archiveList()"><div class="mi">🗄️</div><span>Arquivar</span></div>`:''}
+      <div class="menuitem" onclick="closeSheet();deleteList()"><div class="mi">🗑️</div><span style="color:var(--danger)">Excluir lista</span></div>
+    </div>
+  `);
+}
+function renameList(){
+  const list = state.lists.find(l=>l.id===currentListId);
+  showSheet('Renomear lista', `
+    <div class="field"><label>Nome</label><input type="text" id="rn-name" value="${escapeAttr(list.name)}"></div>
+    <button class="btn btn-primary btn-block" onclick="doRenameList('${list.id}')">Salvar</button>
+  `);
+}
+function doRenameList(listId){
+  const n = document.getElementById('rn-name').value.trim();
+  const list = state.lists.find(l=>l.id===listId);
+  if(list && n){ list.name = n; save(); closeSheet(); renderListDetail(); toast('Lista renomeada'); }
+}
+function openBudgetSheet(){
+  const list = state.lists.find(l=>l.id===currentListId);
+  showSheet('Definir orçamento', `
+    <div class="field"><label>Orçamento da lista</label><input type="number" id="bg-val" inputmode="decimal" value="${list.budget||''}" placeholder="0,00"></div>
+    <button class="btn btn-primary btn-block" onclick="saveBudget()">Salvar orçamento</button>
+  `);
+}
+function saveBudget(){
+  const list = state.lists.find(l=>l.id===currentListId);
+  const v = parseFloat(document.getElementById('bg-val').value.replace(',','.'))||0;
+  list.budget=v; save(); closeSheet(); renderListDetail(); toast('Orçamento definido');
+}
+function duplicateList(){
+  const list = state.lists.find(l=>l.id===currentListId);
+  const copy = JSON.parse(JSON.stringify(list));
+  copy.id=uid(); copy.name=list.name+' (cópia)'; copy.status='open'; copy.createdAt=todayISO();
+  copy.items.forEach(it=>{ it.id=uid(); it.bought=false; it.paidPrice=0; });
+  state.lists.unshift(copy); save(); toast('Lista duplicada'); goTo('lists');
+}
+function archiveList(){
+  const list = state.lists.find(l=>l.id===currentListId);
+  list.status='archived'; save(); toast('Lista arquivada'); goTo('lists');
+}
+function deleteList(){
+  if(!confirm('Excluir esta lista permanentemente?')) return;
+  state.lists = state.lists.filter(l=>l.id!==currentListId);
+  save(); toast('Lista excluída'); goTo('lists');
+}
+function finalizeList(){
+  const list = state.lists.find(l=>l.id===currentListId);
+  const t = listTotals(list);
+  if(!confirm(`Finalizar "${list.name}"? Isso vai registrar ${t.bought} item(ns) comprado(s) no histórico.`)) return;
+
+  const market = state.markets.find(m=>m.id===list.marketId);
+  const total = t.paid;
+  state.history.unshift({
+    id:uid(), listId:list.id, name:list.name, marketId:list.marketId, marketName:market?market.name:'',
+    date:list.purchaseDate||todayISO(), total, itemsCount:t.total, boughtCount:t.bought,
+    items: list.items.map(i=>({name:i.name,category:i.category,qty:i.qty,unit:i.unit,paidPrice:i.paidPrice||i.estPrice,bought:i.bought}))
+  });
+
+  // update products + price history
+  list.items.forEach(it=>{
+    const price = Number(it.paidPrice||0);
+    let prod = state.products.find(p=>p.name.toLowerCase()===it.name.toLowerCase());
+    if(!prod){
+      prod = {id:uid(), name:it.name, category:it.category, unit:it.unit, brand:it.brand||'', barcode:it.barcode||'', favorite:it.favorite||false, timesBought:0, lastPrice:0, lastBought:null};
+      state.products.push(prod);
+    }
+    if(it.bought && price>0){
+      prod.timesBought = (prod.timesBought||0)+1;
+      prod.lastPrice = price;
+      prod.lastBought = todayISO();
+      const key = it.name.toLowerCase();
+      if(!state.priceHistory[key]) state.priceHistory[key]=[];
+      state.priceHistory[key].push({date:todayISO(), price, marketId:list.marketId||null});
+    }
+  });
+
+  list.status='archived';
+  save();
+  toast('🎉 Compra finalizada!');
+  goTo('stats');
+}
+
+/* =========================================================================
+   DETALHE DA LISTA (com modo supermercado / trilha)
+   ========================================================================= */
+let supermode = false;
+function toggleSupermode(){
+  supermode = !supermode;
+  document.getElementById('btn-supermode').style.background = supermode ? 'var(--basil)' : 'var(--card)';
+  document.getElementById('btn-supermode').style.color = supermode ? '#fff' : 'var(--ink)';
+  renderListDetail();
+}
+function renderListDetail(){
+  const list = state.lists.find(l=>l.id===currentListId);
+  const el = document.getElementById('listdetail-content');
+  if(!list){ el.innerHTML=''; return; }
+  const t = listTotals(list);
+  const budget = Number(list.budget||0);
+  const pct = budget>0 ? Math.round((t.paid||t.est)/budget*100) : 0;
+  const cls = pct>=100?'danger':pct>=80?'warn':'';
+
+  let itemsHtml='';
+  if(!list.items.length){
+    itemsHtml = `<div class="empty"><span class="emoji">🛒</span><b>Lista vazia</b><p>Use a busca rápida abaixo para adicionar produtos.</p></div>`;
+  } else if(supermode){
+    const groups={};
+    list.items.forEach(it=>{ (groups[it.category]=groups[it.category]||[]).push(it); });
+    itemsHtml += '<div class="trail">';
+    CATEGORY_ORDER.filter(c=>groups[c]).forEach(cat=>{
+      itemsHtml += `<div class="sector-head"><span class="dot"></span><span>${CATEGORY_ICON[cat]||''} ${cat}</span></div><div class="card" style="padding:4px 12px;">`;
+      groups[cat].sort((a,b)=>a.bought-b.bought).forEach(it=>{ itemsHtml += itemRowHtml(it); });
+      itemsHtml += `</div>`;
+    });
+    itemsHtml += '</div>';
+  } else {
+    itemsHtml = '<div class="card" style="padding:4px 12px;">';
+    [...list.items].sort((a,b)=> (a.bought-b.bought) || (b.priority-a.priority)).forEach(it=>{ itemsHtml += itemRowHtml(it); });
+    itemsHtml += '</div>';
+  }
+
+  el.innerHTML = `
+    <h2 style="font-size:20px;color:var(--basil);margin-bottom:4px;">${escapeHtml(list.name)}</h2>
+    <div class="small-note" style="margin-bottom:12px;">${fmtDate(list.createdAt)} ${list.status==='archived'?'· arquivada':''}</div>
+    <div class="card">
+      <div class="top" style="display:flex;justify-content:space-between;">
+        <div>
+          <div style="font-size:12px;color:var(--ink-soft);">${budget>0?'Orçamento '+money(budget):'Sem orçamento definido'}</div>
+          <div style="font-family:var(--font-display);font-size:20px;color:var(--basil);">${money(t.paid||t.est)}</div>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="openBudgetSheet()">💰 Orçamento</button>
+      </div>
+      ${budget>0?`<div class="progress-track" style="margin-top:8px;"><div class="progress-fill ${cls}" style="width:${Math.min(100,pct)}%"></div></div>`:''}
+      <div class="meta" style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink-soft);margin-top:6px;"><span>${t.bought}/${t.total} comprados</span>${budget>0&&pct>=100?`<span style="color:var(--danger);font-weight:700;">Orçamento excedido</span>`:''}</div>
+    </div>
+
+    <div class="quickadd">
+      <input type="text" id="ld-quickadd" placeholder="Adicionar item..." onkeydown="if(event.key==='Enter')ldQuickAdd()">
+      <button onclick="ldQuickAdd()">➕</button>
+    </div>
+
+    ${itemsHtml}
+
+    ${list.status==='open' ? `<button class="btn btn-primary btn-block" style="margin-top:16px;" onclick="finalizeListFromDetail()">✅ Finalizar compra</button>` : ''}
+    ${list.status==='archived' ? `<button class="btn btn-secondary btn-block" style="margin-top:16px;" onclick="currentListId=null;duplicateFromDetail()">🔄 Comprar novamente</button>` : ''}
+  `;
+}
+function duplicateFromDetail(){
+  const list = state.lists.find(l=>l.id===currentListId);
+  if(!list) return;
+  const copy = JSON.parse(JSON.stringify(list));
+  copy.id = uid();
+  copy.name = list.name + ' (nova)';
+  copy.status = 'open';
+  copy.createdAt = todayISO();
+  copy.purchaseDate = todayISO();
+  copy.items.forEach(it=>{ it.id=uid(); it.bought=false; it.paidPrice=0; });
+  state.lists.unshift(copy);
+  save();
+  currentListId = copy.id;
+  toast('Lista pronta para nova compra');
+  renderListDetail();
+}
+function itemRowHtml(it){
+  const priceTxt = it.paidPrice ? money(it.paidPrice*it.qty) : (it.estPrice ? money(it.estPrice*it.qty) : '');
+  return `<div class="item-row" onclick="openItemDetail('${it.id}')">
+    <div class="checkbox ${it.bought?'checked':''}" onclick="event.stopPropagation();toggleBought('${it.id}')">${it.bought?'✓':''}</div>
+    <div class="item-main">
+      <div class="item-name ${it.bought?'done':''}">${it.favorite?'<span class="fav-star">★</span> ':''}${escapeHtml(it.name)} ${it.priority?'🔺':''}</div>
+      <div class="item-sub">${it.qty} ${it.unit}${it.brand?' · '+escapeHtml(it.brand):''}${it.note?' · 📝':''}</div>
+    </div>
+    <div class="item-price">${priceTxt}</div>
+  </div>`;
+}
+function ldQuickAdd(){
+  const inp = document.getElementById('ld-quickadd');
+  const raw = inp.value.trim(); if(!raw) return;
+  const {name,qty,unit} = parseQuickAdd(raw);
+  const list = state.lists.find(l=>l.id===currentListId);
+  const category = guessCategory(name);
+  const existing = list.items.find(i=>i.name.toLowerCase()===name.toLowerCase() && !i.bought);
+  if(existing){ existing.qty=Number(existing.qty)+qty; }
+  else list.items.push({id:uid(),name,qty,unit,category,brand:'',productId:null,estPrice:0,paidPrice:0,note:'',priority:false,favorite:false,bought:false,barcode:'',photo:'',addedAt:Date.now()});
+  save(); inp.value=''; renderListDetail();
+}
+function toggleBought(itemId){
+  const list = state.lists.find(l=>l.id===currentListId);
+  const it = list.items.find(i=>i.id===itemId);
+  it.bought = !it.bought;
+  // Se marcou como comprado e não tem preço pago, usa o preço sugerido como preço real/pago
+  if(it.bought && !Number(it.paidPrice) && Number(it.estPrice)){
+    it.paidPrice = Number(it.estPrice);
+    toast('Preço sugerido aplicado como preço pago');
+  } else if(it.bought && !Number(it.paidPrice)){
+    toast('Informe o preço pago/real para registrar o valor da compra');
+  }
+  save(); renderListDetail();
+}
+function finalizeListFromDetail(){ finalizeList(); }
+
+/* ---- Detalhe do item (modal completo) ---- */
+function openItemDetail(itemId){
+  const list = state.lists.find(l=>l.id===currentListId);
+  const it = list.items.find(i=>i.id===itemId);
+  if(!it) return;
+  const lastPriceInfo = priceCompareHtml(it.name, it.estPrice);
+  const catOptions = allCategories().map(c=>`<option value="${c}" ${c===it.category?'selected':''}>${CATEGORY_ICON[c]||''} ${c}</option>`).join('');
+  showSheet('Detalhe do item', `
+    <div class="field"><label>Nome</label><input type="text" id="it-name" value="${escapeAttr(it.name)}"></div>
+    <div class="field-row">
+      <div class="field"><label>Quantidade</label><input type="number" id="it-qty" value="${it.qty}" inputmode="decimal"></div>
+      <div class="field"><label>Unidade</label><select id="it-unit">${['un','kg','g','l','ml','pct','cx','dz'].map(u=>`<option ${u===it.unit?'selected':''}>${u}</option>`).join('')}</select></div>
+    </div>
+    <div class="field"><label>Categoria</label><select id="it-cat">${catOptions}</select></div>
+    <div class="field-row">
+      <div class="field"><label>Marca (opcional)</label><input type="text" id="it-brand" value="${escapeAttr(it.brand||'')}"></div>
+      <div class="field"><label>Preço sugerido/estimado</label><input type="number" id="it-estprice" value="${it.estPrice||''}" inputmode="decimal" placeholder="0,00"></div>
+    </div>
+    <div class="field"><label>Preço real / preço pago</label><input type="number" id="it-paidprice" value="${it.paidPrice||''}" inputmode="decimal" placeholder="0,00"></div>
+    <div class="price-note">O valor usado no total da compra, no histórico e nas comparações é o <b>preço real/pago</b>. O preço sugerido serve apenas como estimativa.</div>
+    ${lastPriceInfo}
+    <div class="field"><label>Código de barras (opcional)</label>
+      <div class="barcode-box"><input type="text" id="it-barcode" value="${escapeAttr(it.barcode||'')}" placeholder="Digite ou escaneie" inputmode="numeric"><button class="btn btn-ghost btn-sm" onclick="scanBarcode('it-barcode')">📷</button></div>
+    </div>
+    <div class="field"><label>Foto (opcional)</label>
+      <input type="file" accept="image/*" capture="environment" onchange="handlePhoto(event,'it-photo-prev')">
+      <img id="it-photo-prev" class="photo-thumb ${it.photo?'':'hidden'}" src="${it.photo||''}">
+    </div>
+    <div class="field"><label>Observação</label><textarea id="it-note" placeholder="Ex: pacote tipo 1">${escapeHtml(it.note||'')}</textarea></div>
+    <div class="chip-select" style="margin-bottom:14px;">
+      <div class="chip ${it.priority?'on':''}" onclick="this.classList.toggle('on')" id="it-priority">🔺 Prioridade</div>
+      <div class="chip ${it.favorite?'on':''}" onclick="this.classList.toggle('on')" id="it-favorite">⭐ Favorito</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-danger" onclick="deleteItem('${it.id}')">🗑️ Excluir</button>
+      <button class="btn btn-primary" onclick="saveItemDetail('${it.id}')">Salvar</button>
+    </div>
+  `);
+}
+function priceCompareHtml(name, currentEst){
+  const key=name.toLowerCase();
+  const hist = state.priceHistory[key];
+  if(!hist || !hist.length) return '';
+  const last = hist[hist.length-1];
+  if(!currentEst || !last.price) return `<div class="small-note">Última vez comprado por ${money(last.price)} em ${fmtDate(last.date)}</div>`;
+  const diff = ((currentEst-last.price)/last.price*100);
+  const up = diff>0;
+  return `<div class="small-note" style="color:${Math.abs(diff)<1?'var(--ink-soft)':up?'var(--danger)':'var(--good)'}">
+    ${Math.abs(diff)<1?'Preço estável':(up?'⚠️ '+diff.toFixed(1)+'% mais caro':'✓ '+Math.abs(diff).toFixed(1)+'% mais barato')} que a última compra (${money(last.price)})
+  </div>`;
+}
+function handlePhoto(ev, imgId){
+  const file = ev.target.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    const img = new Image();
+    img.onload = function(){
+      const canvas = document.createElement('canvas');
+      const maxW=480; const scale=Math.min(1,maxW/img.width);
+      canvas.width = img.width*scale; canvas.height = img.height*scale;
+      canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+      const dataUrl = canvas.toDataURL('image/jpeg',0.6);
+      const prev = document.getElementById(imgId);
+      prev.src=dataUrl; prev.classList.remove('hidden');
+      prev.dataset.value = dataUrl;
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+function scanBarcode(inputId){
+  if('BarcodeDetector' in window){
+    toast('Aponte a câmera pelo campo de foto — leitura automática não disponível neste navegador offline. Digite o código manualmente.');
+  } else {
+    toast('Leitura de câmera indisponível offline. Digite o código de barras manualmente.');
+  }
+}
+function saveItemDetail(itemId){
+  const list = state.lists.find(l=>l.id===currentListId);
+  const it = list.items.find(i=>i.id===itemId);
+  it.name = document.getElementById('it-name').value.trim() || it.name;
+  it.qty = parseFloat(document.getElementById('it-qty').value.replace(',','.'))||1;
+  it.unit = document.getElementById('it-unit').value;
+  it.category = document.getElementById('it-cat').value;
+  it.brand = document.getElementById('it-brand').value.trim();
+  it.estPrice = parseFloat(document.getElementById('it-estprice').value.replace(',','.'))||0;
+  it.paidPrice = parseFloat(document.getElementById('it-paidprice').value.replace(',','.'))||0;
+  it.barcode = document.getElementById('it-barcode').value.trim();
+  it.note = document.getElementById('it-note').value.trim();
+  it.priority = document.getElementById('it-priority').classList.contains('on');
+  it.favorite = document.getElementById('it-favorite').classList.contains('on');
+  const photoPrev = document.getElementById('it-photo-prev');
+  if(photoPrev && photoPrev.dataset.value) it.photo = photoPrev.dataset.value;
+  save(); closeSheet(); renderListDetail();
+  toast('Item atualizado');
+}
+function deleteItem(itemId){
+  const list = state.lists.find(l=>l.id===currentListId);
+  list.items = list.items.filter(i=>i.id!==itemId);
+  save(); closeSheet(); renderListDetail();
+}
+function allCategories(){ return [...CATEGORY_ORDER, ...state.customCategories]; }
+
+/* =========================================================================
+   ESTATÍSTICAS
+   ========================================================================= */
+let statsTab='mes';
+function renderStats(){
+  const el = document.getElementById('stats-content');
+  el.innerHTML = `
+    <div class="tabbar">
+      <button class="tabbtn ${statsTab==='mes'?'active':''}" onclick="statsTab='mes';renderStats()">Resumo</button>
+      <button class="tabbtn ${statsTab==='cat'?'active':''}" onclick="statsTab='cat';renderStats()">Categorias</button>
+      <button class="tabbtn ${statsTab==='precos'?'active':''}" onclick="statsTab='precos';renderStats()">Preços</button>
+      <button class="tabbtn ${statsTab==='mercados'?'active':''}" onclick="statsTab='mercados';renderStats()">Mercados</button>
+    </div>
+    <div id="stats-body"></div>
+  `;
+  const body = document.getElementById('stats-body');
+  if(!state.history.length){
+    body.innerHTML = `<div class="empty"><span class="emoji">📊</span><b>Sem dados ainda</b><p>Finalize uma compra para ver suas estatísticas aqui.</p></div>`;
+    return;
+  }
+  if(statsTab==='mes') renderStatsMes(body);
+  if(statsTab==='cat') renderStatsCat(body);
+  if(statsTab==='precos') renderStatsPrecos(body);
+  if(statsTab==='mercados') renderStatsMercados(body);
+}
+function monthKey(d){ return d.slice(0,7); }
+function renderStatsMes(body){
+  const thisMonth = monthKey(todayISO());
+  const spentThisMonth = state.history.filter(h=>monthKey(h.date)===thisMonth).reduce((s,h)=>s+h.total,0);
+  const byMonth = {};
+  state.history.forEach(h=>{ byMonth[monthKey(h.date)] = (byMonth[monthKey(h.date)]||0)+h.total; });
+  const months = Object.keys(byMonth).sort().slice(-6);
+
+  body.innerHTML = `
+    <div class="stat-grid">
+      <div class="stat-box"><div class="num">${money(spentThisMonth)}</div><div class="lbl">gasto este mês</div></div>
+      <div class="stat-box"><div class="num">${state.history.length}</div><div class="lbl">compras finalizadas</div></div>
+    </div>
+    <div class="section-title">Evolução mensal</div>
+    <div class="card"><canvas id="chart-mensal" height="150"></canvas></div>
+    <div class="section-title">Últimas compras</div>
+    <div class="card">${state.history.slice(0,8).map(h=>`
+      <div class="item-row"><div class="item-main"><div class="item-name">${escapeHtml(h.name)}</div><div class="item-sub">${fmtDate(h.date)}${h.marketName?' · '+escapeHtml(h.marketName):''} · ${h.boughtCount} itens</div></div><div class="item-price">${money(h.total)}</div></div>
+    `).join('')}</div>
+  `;
+  drawBarChart('chart-mensal', months.map(m=>m.slice(5)+'/'+m.slice(2,4)), months.map(m=>byMonth[m]));
+}
+function renderStatsCat(body){
+  const byCat={};
+  state.history.forEach(h=> h.items.filter(i=>i.bought).forEach(i=>{ byCat[i.category]=(byCat[i.category]||0)+Number(i.paidPrice||0)*Number(i.qty||1); }));
+  const entries = Object.entries(byCat).sort((a,b)=>b[1]-a[1]);
+  const max = entries.length?entries[0][1]:1;
+  body.innerHTML = `<div class="card">${entries.map(([cat,val])=>`
+    <div class="rank"><div class="bar-wrap"><div class="lbl"><span>${CATEGORY_ICON[cat]||''} ${cat}</span><span>${money(val)}</span></div><div class="bar-bg"><div class="bar-fill" style="width:${(val/max*100)}%"></div></div></div></div>
+  `).join('') || '<div class="empty">Sem dados de categoria ainda.</div>'}</div>`;
+}
+function renderStatsPrecos(body){
+  const rows = Object.entries(state.priceHistory).filter(([k,h])=>h.length>=1).map(([k,h])=>{
+    const last=h[h.length-1], prev=h.length>1?h[h.length-2]:null;
+    const diff = prev && prev.price ? ((last.price-prev.price)/prev.price*100) : 0;
+    return {name:k,last:last.price,diff,date:last.date,hist:h};
+  }).sort((a,b)=>Math.abs(b.diff)-Math.abs(a.diff));
+  let html = `<div class="section-title">Variação de preços por produto</div><div class="card">`;
+  html += rows.slice(0,20).map(r=>`<div class="item-row"><div class="item-main"><div class="item-name">${escapeHtml(capitalize(r.name))}</div><div class="item-sub">Último: ${fmtDate(r.date)} · ${r.hist.length} compra(s) registrada(s)</div></div><div style="text-align:right"><div class="item-price">${money(r.last)}</div><div class="pill ${Math.abs(r.diff)>=1?'hot':''}">${r.diff>0?'+':''}${r.diff.toFixed(1)}%</div></div></div>`).join('') || '<div class="empty">Ainda sem histórico de preços.</div>';
+  html += `</div>`;
+  html += `<div class="section-title">Comparação compra a compra</div>`;
+  html += `<div class="card">${rows.slice(0,10).map(r=>{
+    const hist=r.hist.slice(-6); const max=Math.max(...hist.map(x=>x.price),1);
+    return `<div style="margin-bottom:16px"><div class="item-name">${escapeHtml(capitalize(r.name))}</div>${hist.map((x,i)=>`<div class="rank"><div class="n">${i+1}</div><div class="bar-wrap"><div class="lbl"><span>${fmtDate(x.date)}</span><span>${money(x.price)}</span></div><div class="bar-bg"><div class="bar-fill" style="width:${x.price/max*100}%"></div></div></div></div>`).join('')}</div>`;
+  }).join('') || '<div class="empty">Compre o mesmo produto mais de uma vez para comparar.</div>'}</div>`;
+  body.innerHTML=html;
+}
+function renderStatsMercados(body){
+  if(!state.markets.length){
+    body.innerHTML = `<div class="empty"><span class="emoji">🏪</span><b>Nenhum mercado cadastrado</b><p>Cadastre mercados em Ajustes → Mercados para comparar preços entre eles.</p></div>
+    <button class="btn btn-secondary btn-block" onclick="openMarkets()">🏪 Cadastrar mercados</button>`;
+    return;
+  }
+  // build product x market matrix from priceHistory
+  const products = {};
+  Object.entries(state.priceHistory).forEach(([name,hist])=>{
+    hist.forEach(h=>{
+      if(!h.marketId) return;
+      products[name]=products[name]||{};
+      products[name][h.marketId]=h.price; // last wins as we iterate chronologically-ish
+    });
+  });
+  const rows = Object.entries(products).filter(([n,m])=>Object.keys(m).length>=2);
+  let html = `<div class="section-title">Comparador entre mercados</div>`;
+  if(!rows.length){
+    html += `<div class="empty">Ainda não há produtos comprados em 2+ mercados diferentes para comparar.</div>`;
+  } else {
+    html += `<div class="card">`;
+    rows.forEach(([name,m])=>{
+      const entries = Object.entries(m).sort((a,b)=>a[1]-b[1]);
+      const best = state.markets.find(mk=>mk.id===entries[0][0]);
+      html += `<div class="item-row"><div class="item-main"><div class="item-name">${escapeHtml(capitalize(name))}</div>
+        <div class="item-sub">${entries.map(([mid,price])=>{const mk=state.markets.find(x=>x.id===mid);return (mk?escapeHtml(mk.name):'?')+': '+money(price);}).join(' · ')}</div></div>
+        <div class="pill">melhor: ${best?escapeHtml(best.name):'?'}</div></div>`;
+    });
+    html += `</div>`;
+  }
+  body.innerHTML = html;
+}
+function drawBarChart(canvasId, labels, values){
+  const c = document.getElementById(canvasId); if(!c) return;
+  const dpr = window.devicePixelRatio||1;
+  const w = c.clientWidth||300, h=150;
+  c.width=w*dpr; c.height=h*dpr;
+  const ctx=c.getContext('2d'); ctx.scale(dpr,dpr);
+  ctx.clearRect(0,0,w,h);
+  const max = Math.max(...values,1);
+  const bw = w/(values.length||1);
+  const styles = getComputedStyle(document.documentElement);
+  ctx.fillStyle = styles.getPropertyValue('--basil').trim() || '#2F5233';
+  values.forEach((v,i)=>{
+    const bh = (v/max)*(h-28);
+    ctx.fillRect(i*bw+bw*0.22, h-bh-20, bw*0.56, bh);
+    ctx.fillStyle = styles.getPropertyValue('--ink-soft').trim() || '#666';
+    ctx.font='10px sans-serif'; ctx.textAlign='center';
+    ctx.fillText(labels[i]||'', i*bw+bw/2, h-6);
+    ctx.fillStyle = styles.getPropertyValue('--basil').trim() || '#2F5233';
+  });
+}
+
+/* =========================================================================
+   PRODUTOS (catálogo, favoritos, frequentes)
+   ========================================================================= */
+let productsTab='favoritos';
+function renderProducts(){
+  const el = document.getElementById('products-content');
+  el.innerHTML = `
+    <div class="tabbar">
+      <button class="tabbtn ${productsTab==='favoritos'?'active':''}" onclick="productsTab='favoritos';renderProducts()">Favoritos</button>
+      <button class="tabbtn ${productsTab==='frequentes'?'active':''}" onclick="productsTab='frequentes';renderProducts()">Frequentes</button>
+      <button class="tabbtn ${productsTab==='todos'?'active':''}" onclick="productsTab='todos';renderProducts()">Todos</button>
+    </div>
+    <div id="products-body"></div>
+  `;
+  const body = document.getElementById('products-body');
+  let list;
+  if(productsTab==='favoritos') list = state.products.filter(p=>p.favorite);
+  else if(productsTab==='frequentes') list = [...state.products].filter(p=>p.timesBought>0).sort((a,b)=>b.timesBought-a.timesBought);
+  else list = [...state.products].sort((a,b)=>a.name.localeCompare(b.name));
+
+  if(!list.length){
+    body.innerHTML = `<div class="empty"><span class="emoji">🏷️</span><b>Nada aqui ainda</b><p>${productsTab==='favoritos'?'Marque produtos como favoritos ao editá-los.':'Seus produtos aparecem aqui conforme você compra.'}</p></div>
+    <button class="btn btn-secondary btn-block" onclick="openProductForm()">➕ Cadastrar produto</button>`;
+    return;
+  }
+  body.innerHTML = `<div class="card">${list.map(p=>`
+    <div class="item-row" onclick="openProductForm('${p.id}')">
+      <div style="font-size:20px;">${CATEGORY_ICON[p.category]||'🛍️'}</div>
+      <div class="item-main"><div class="item-name">${p.favorite?'<span class="fav-star">★</span> ':''}${escapeHtml(p.name)}</div>
+      <div class="item-sub">${p.category}${p.timesBought?' · comprado '+p.timesBought+'x':''}</div></div>
+      <div class="btn btn-ghost btn-sm" onclick="event.stopPropagation();quickAddProduct('${p.id}')">➕</div>
+    </div>
+  `).join('')}</div>`;
+}
+function openProductForm(productId){
+  const p = productId ? state.products.find(x=>x.id===productId) : {name:'',category:'Outros',unit:'un',brand:'',barcode:'',favorite:false};
+  const catOptions = allCategories().map(c=>`<option value="${c}" ${c===p.category?'selected':''}>${CATEGORY_ICON[c]||''} ${c}</option>`).join('');
+  showSheet(productId?'Editar produto':'Novo produto', `
+    <div class="field"><label>Nome</label><input type="text" id="pf-name" value="${escapeAttr(p.name)}"></div>
+    <div class="field-row">
+      <div class="field"><label>Categoria</label><select id="pf-cat">${catOptions}</select></div>
+      <div class="field"><label>Unidade</label><select id="pf-unit">${['un','kg','g','l','ml','pct','cx','dz'].map(u=>`<option ${u===p.unit?'selected':''}>${u}</option>`).join('')}</select></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Marca</label><input type="text" id="pf-brand" value="${escapeAttr(p.brand||'')}"></div>
+      <div class="field"><label>Código de barras</label><input type="text" id="pf-barcode" value="${escapeAttr(p.barcode||'')}" inputmode="numeric"></div>
+    </div>
+    <div class="chip-select" style="margin-bottom:14px;"><div class="chip ${p.favorite?'on':''}" id="pf-fav" onclick="this.classList.toggle('on')">⭐ Favorito</div></div>
+    <div class="btn-row">
+      ${productId?`<button class="btn btn-danger" onclick="deleteProduct('${productId}')">🗑️ Excluir</button>`:''}
+      <button class="btn btn-primary" onclick="saveProduct('${productId||''}')">Salvar</button>
+    </div>
+  `);
+}
+function saveProduct(productId){
+  const name = document.getElementById('pf-name').value.trim();
+  if(!name){ toast('Digite um nome'); return; }
+  const data = {
+    name, category:document.getElementById('pf-cat').value, unit:document.getElementById('pf-unit').value,
+    brand:document.getElementById('pf-brand').value.trim(), barcode:document.getElementById('pf-barcode').value.trim(),
+    favorite:document.getElementById('pf-fav').classList.contains('on')
+  };
+  if(productId){ Object.assign(state.products.find(p=>p.id===productId), data); }
+  else{ state.products.push({id:uid(), timesBought:0, lastPrice:0, lastBought:null, ...data}); }
+  save(); closeSheet(); renderProducts(); toast('Produto salvo');
+}
+function deleteProduct(productId){
+  state.products = state.products.filter(p=>p.id!==productId);
+  save(); closeSheet(); renderProducts();
+}
+
+/* =========================================================================
+   MERCADOS / ESTOQUE / METAS (subpáginas)
+   ========================================================================= */
+function openMarkets(){
+  subReturnTab='settings'; subAddAction=()=>openMarketForm();
+  document.getElementById('sub-title').textContent='🏪 Mercados';
+  renderMarkets();
+  goTo('sub');
+}
+function renderMarkets(){
+  const el = document.getElementById('sub-content');
+  if(!state.markets.length){ el.innerHTML = `<div class="empty"><span class="emoji">🏪</span><b>Nenhum mercado</b><p>Cadastre os mercados que você costuma frequentar.</p></div>`; return; }
+  el.innerHTML = `<div class="card">${state.markets.map(m=>`
+    <div class="item-row"><div class="item-main"><div class="item-name">${escapeHtml(m.name)}</div></div>
+    <button class="btn btn-ghost btn-sm" onclick="deleteMarket('${m.id}')">🗑️</button></div>
+  `).join('')}</div>`;
+}
+function openMarketForm(){
+  showSheet('Novo mercado', `<div class="field"><label>Nome do mercado</label><input type="text" id="mk-name" placeholder="Ex: Supermercado Bom Preço"></div>
+  <button class="btn btn-primary btn-block" onclick="saveMarket()">Salvar</button>`);
+}
+function saveMarket(){
+  const name = document.getElementById('mk-name').value.trim(); if(!name) return;
+  state.markets.push({id:uid(), name}); save(); closeSheet(); renderMarkets(); toast('Mercado cadastrado');
+}
+function deleteMarket(id){ state.markets=state.markets.filter(m=>m.id!==id); save(); renderMarkets(); }
+
+function openStock(){
+  subReturnTab='home'; subAddAction=()=>openStockForm();
+  document.getElementById('sub-title').textContent='📦 Estoque doméstico';
+  renderStock();
+  goTo('sub');
+}
+function renderStock(){
+  const el = document.getElementById('sub-content');
+  if(!state.stock.length){ el.innerHTML = `<div class="empty"><span class="emoji">📦</span><b>Estoque vazio</b><p>Cadastre itens que você mantém em casa para saber quando repor.</p></div>`; return; }
+  el.innerHTML = `<div class="card">${state.stock.map(s=>{
+    const low = Number(s.qty)<=Number(s.minQty);
+    return `<div class="item-row" onclick="openStockForm('${s.id}')">
+    <div class="item-main"><div class="item-name">${escapeHtml(s.name)}</div><div class="item-sub">${s.qty} ${s.unit} em casa · mín. ${s.minQty}</div></div>
+    ${low?`<div class="pill hot">repor</div>`:`<div class="pill">ok</div>`}
+    </div>`;
+  }).join('')}</div>
+  ${state.stock.some(s=>Number(s.qty)<=Number(s.minQty))?`<button class="btn btn-secondary btn-block" onclick="addLowStockToList()">➕ Adicionar itens em falta à lista</button>`:''}
+  `;
+}
+function openStockForm(stockId){
+  const s = stockId ? state.stock.find(x=>x.id===stockId) : {name:'',category:'Outros',qty:1,unit:'un',minQty:1};
+  const catOptions = allCategories().map(c=>`<option value="${c}" ${c===s.category?'selected':''}>${c}</option>`).join('');
+  showSheet(stockId?'Editar item de estoque':'Novo item de estoque', `
+    <div class="field"><label>Nome</label><input type="text" id="sf-name" value="${escapeAttr(s.name)}"></div>
+    <div class="field"><label>Categoria</label><select id="sf-cat">${catOptions}</select></div>
+    <div class="field-row">
+      <div class="field"><label>Quantidade atual</label><input type="number" id="sf-qty" value="${s.qty}" inputmode="decimal"></div>
+      <div class="field"><label>Unidade</label><select id="sf-unit">${['un','kg','g','l','ml','pct'].map(u=>`<option ${u===s.unit?'selected':''}>${u}</option>`).join('')}</select></div>
+    </div>
+    <div class="field"><label>Repor quando atingir</label><input type="number" id="sf-min" value="${s.minQty}" inputmode="decimal"></div>
+    <div class="btn-row">
+      ${stockId?`<button class="btn btn-danger" onclick="deleteStock('${stockId}')">🗑️ Excluir</button>`:''}
+      <button class="btn btn-primary" onclick="saveStock('${stockId||''}')">Salvar</button>
+    </div>
+  `);
+}
+function saveStock(stockId){
+  const data = {name:document.getElementById('sf-name').value.trim(), category:document.getElementById('sf-cat').value,
+    qty:parseFloat(document.getElementById('sf-qty').value.replace(',','.'))||0, unit:document.getElementById('sf-unit').value,
+    minQty:parseFloat(document.getElementById('sf-min').value.replace(',','.'))||0};
+  if(!data.name){ toast('Digite um nome'); return; }
+  if(stockId) Object.assign(state.stock.find(s=>s.id===stockId), data);
+  else state.stock.push({id:uid(), ...data});
+  save(); closeSheet(); renderStock(); toast('Estoque atualizado');
+}
+function deleteStock(stockId){ state.stock=state.stock.filter(s=>s.id!==stockId); save(); closeSheet(); renderStock(); }
+function addLowStockToList(){
+  const low = state.stock.filter(s=>Number(s.qty)<=Number(s.minQty));
+  low.forEach(s=> addItemToOpenList({name:s.name, qty:Math.max(1,s.minQty), unit:s.unit, category:s.category}));
+  toast(low.length+' item(ns) adicionados à lista');
+  goTo('home');
+}
+
+function openGoals(){
+  subReturnTab='settings'; subAddAction=()=>openGoalForm();
+  document.getElementById('sub-title').textContent='🎯 Metas de economia';
+  renderGoals();
+  goTo('sub');
+}
+function renderGoals(){
+  const el = document.getElementById('sub-content');
+  if(!state.goals.length){ el.innerHTML = `<div class="empty"><span class="emoji">🎯</span><b>Nenhuma meta</b><p>Crie metas de economia para acompanhar seu progresso.</p></div>`; return; }
+  el.innerHTML = state.goals.map(g=>{
+    const pct = g.target>0 ? Math.min(100, Math.round(g.current/g.target*100)) : 0;
+    return `<div class="card">
+      <div style="display:flex;justify-content:space-between;"><b>${escapeHtml(g.name)}</b><button class="btn btn-ghost btn-sm" onclick="deleteGoal('${g.id}')">🗑️</button></div>
+      <div class="small-note">${money(g.current)} de ${money(g.target)}${g.deadline?' · até '+fmtDate(g.deadline):''}</div>
+      <div class="progress-track" style="margin-top:8px;"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div class="btn-row" style="margin-top:10px;">
+        <button class="btn btn-secondary btn-sm" onclick="addGoalProgress('${g.id}')">➕ Adicionar valor</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function openGoalForm(){
+  showSheet('Nova meta', `
+    <div class="field"><label>Nome da meta</label><input type="text" id="gf-name" placeholder="Ex: Economizar no mercado"></div>
+    <div class="field-row">
+      <div class="field"><label>Valor alvo</label><input type="number" id="gf-target" inputmode="decimal" placeholder="0,00"></div>
+      <div class="field"><label>Prazo (opcional)</label><input type="date" id="gf-deadline"></div>
+    </div>
+    <button class="btn btn-primary btn-block" onclick="saveGoal()">Criar meta</button>
+  `);
+}
+function saveGoal(){
+  const name=document.getElementById('gf-name').value.trim(); if(!name) return;
+  const target=parseFloat(document.getElementById('gf-target').value.replace(',','.'))||0;
+  const deadline=document.getElementById('gf-deadline').value||'';
+  state.goals.push({id:uid(), name, target, current:0, deadline});
+  save(); closeSheet(); renderGoals(); toast('Meta criada');
+}
+function addGoalProgress(goalId){
+  const v = prompt('Quanto deseja adicionar à meta?');
+  const n = parseFloat((v||'').replace(',','.'));
+  if(!n) return;
+  const g = state.goals.find(x=>x.id===goalId); g.current += n; save(); renderGoals();
+}
+function deleteGoal(goalId){ state.goals=state.goals.filter(g=>g.id!==goalId); save(); renderGoals(); }
+
+/* =========================================================================
+   CONFIGURAÇÕES
+   ========================================================================= */
+function renderSettings(){
+  const el = document.getElementById('settings-content');
+  el.innerHTML = `
+    <div class="section-title">Aparência</div>
+    <div class="card">
+      <div class="field"><label>Tema</label>
+        <select id="cfg-theme" onchange="state.settings.theme=this.value;save();applyTheme();if(currentTab==='home')renderHome();">
+          <option value="light" ${state.settings.theme==='light'?'selected':''}>☀️ Claro</option>
+          <option value="dark" ${state.settings.theme==='dark'?'selected':''}>🌙 Escuro</option>
+          <option value="auto" ${!state.settings.theme||state.settings.theme==='auto'?'selected':''}>🌗 Automático</option>
+        </select>
+      </div>
+      <div class="switch-row"><span>Ocultar valores (modo discreto)</span><button class="switch ${state.settings.hideValues?'on':''}" onclick="toggleSwitch(this,'hideValues')"><div class="knob"></div></button></div>
+      <div class="field" style="margin-top:10px;"><label>Tamanho da fonte</label>
+        <select id="cfg-font" onchange="state.settings.fontScale=parseFloat(this.value);save();applyTheme();">
+          <option value="0.9" ${state.settings.fontScale==0.9?'selected':''}>Pequena</option>
+          <option value="1" ${!state.settings.fontScale||state.settings.fontScale==1?'selected':''}>Normal</option>
+          <option value="1.15" ${state.settings.fontScale==1.15?'selected':''}>Grande</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="section-title">Usuário e segurança</div>
+    <div class="card">
+      <div class="field"><label>Seu nome</label><input type="text" id="cfg-name" value="${escapeAttr(state.settings.userName||'')}" placeholder="Ex: Vitor"></div>
+      <button class="btn btn-primary btn-block" onclick="saveUserName()">Salvar nome</button>
+      <div class="divider"></div>
+      <div class="switch-row"><span>PIN para acessar o aplicativo</span><button class="switch ${state.settings.pin?'on':''}" onclick="openPinSetup()"><div class="knob"></div></button></div>
+      <div class="small-note">O PIN é armazenado localmente no aparelho. Se esquecê-lo, use a opção de recuperação local para apagar o bloqueio.</div>
+    </div>
+    <div class="section-title">Fontes</div>
+    <div class="card">
+      <div class="field"><label>Fonte do aplicativo</label><select id="cfg-fontfamily" onchange="changeFont(this.value)">
+        <option value="system" ${state.settings.fontFamily==='system'?'selected':''}>Sistema</option>
+        <option value="serif" ${state.settings.fontFamily==='serif'?'selected':''}>Clássica (Serif)</option>
+        <option value="mono" ${state.settings.fontFamily==='mono'?'selected':''}>Monoespaçada</option>
+        <option value="rounded" ${state.settings.fontFamily==='rounded'?'selected':''}>Arredondada</option>
+        <option value="humanist" ${state.settings.fontFamily==='humanist'?'selected':''}>Humanista</option>
+      </select></div>
+      <div id="font-preview" class="font-preview">Exemplo: Arroz, leite, café e pão. Escolha a fonte que achar mais confortável.</div>
+    </div>
+
+    <div class="section-title">Gerenciar</div>
+    <div class="card menu-list">
+      <div class="menuitem" onclick="openMarkets()"><div class="mi">🏪</div><span>Mercados</span><div class="chev">›</div></div>
+      <div class="menuitem" onclick="openStock()"><div class="mi">📦</div><span>Estoque doméstico</span><div class="chev">›</div></div>
+      <div class="menuitem" onclick="openGoals()"><div class="mi">🎯</div><span>Metas de economia</span><div class="chev">›</div></div>
+      <div class="menuitem" onclick="openCalculator()"><div class="mi">🧮</div><span>Calculadora</span><div class="chev">›</div></div>
+    </div>
+
+    <div class="section-title">Backup</div>
+    <div class="card menu-list">
+      <div class="menuitem" onclick="exportBackup()"><div class="mi">📤</div><span>Exportar backup (JSON)</span><div class="chev">›</div></div>
+      <div class="menuitem" onclick="document.getElementById('import-file').click()"><div class="mi">📥</div><span>Importar backup</span><div class="chev">›</div></div>
+      <div class="menuitem" onclick="exportCSV()"><div class="mi">📄</div><span>Exportar histórico (CSV)</span><div class="chev">›</div></div>
+    </div>
+    <input type="file" id="import-file" accept="application/json" class="hidden" onchange="importBackup(event)">
+
+    <div class="section-title">Sobre</div>
+    <div class="card">
+      <p style="font-size:13px;color:var(--ink-soft);margin:0 0 10px;">🌿 <b>Cesta Certa</b><br>Todos os seus dados ficam salvos apenas neste aparelho. Nada é enviado para nenhum servidor.</p>
+      <button class="btn btn-danger btn-block" onclick="resetAll()">Apagar todos os dados</button>
+    </div>
+  `;
+}
+function toggleSwitch(btn, key){
+  state.settings[key] = !state.settings[key];
+  btn.classList.toggle('on', state.settings[key]);
+  save();
+  if(key==='hideValues' && currentTab==='home') renderHome();
+}
+function exportBackup(){
+  const blob = new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'backup-cesta-certa-'+todayISO()+'.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  toast('Backup exportado');
+}
+function importBackup(ev){
+  const file = ev.target.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    try{
+      const data = JSON.parse(e.target.result);
+      if(!data.lists || !data.products){ toast('Arquivo inválido'); return; }
+      if(!confirm('Importar este backup vai substituir todos os dados atuais. Continuar?')) return;
+      state = data; save(); applyTheme(); toast('Backup importado'); goTo('home');
+    }catch(err){ toast('Erro ao ler o arquivo'); }
+  };
+  reader.readAsText(file);
+}
+function exportCSV(){
+  let rows = [['Data','Lista','Mercado','Total','Itens','Comprados']];
+  state.history.forEach(h=> rows.push([h.date,h.name,h.marketName||'',h.total.toFixed(2),h.itemsCount,h.boughtCount]));
+  const csv = rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(';')).join('\n');
+  const blob = new Blob(["\uFEFF"+csv],{type:'text/csv'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='historico-cesta-certa-'+todayISO()+'.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  toast('CSV exportado');
+}
+function resetAll(){
+  if(!confirm('Isso vai apagar TODOS os dados do aplicativo permanentemente. Tem certeza?')) return;
+  if(!confirm('Última confirmação: apagar tudo mesmo?')) return;
+  localStorage.removeItem(STORE_KEY);
+  state = defaultState();
+  save();
+  applyTheme();
+  document.querySelectorAll('#app .view,.bottomnav,.fab,#onboard,#pin-screen').forEach(v=>v.classList.add('hidden'));
+  document.getElementById('splash').classList.remove('hidden');
+}
+
+/* =========================================================================
+   CALCULADORA
+   ========================================================================= */
+function openCalculator(){
+  calcExpr='';
+  showSheet('🧮 Calculadora', `
+    <div class="calc-display" id="calc-disp">0</div>
+    <div class="calc-grid">
+      ${['7','8','9','÷','4','5','6','×','1','2','3','−','0','.','C','+'].map(k=>{
+        const isOp = ['÷','×','−','+'].includes(k);
+        return `<button class="${isOp?'op':''}" onclick="calcPress('${k}')">${k}</button>`;
+      }).join('')}
+      <button class="eq" style="grid-column:span 4;" onclick="calcPress('=')">=</button>
+    </div>
+    <div class="small-note">Dica: use × e ÷ para calcular preço por kg/litro (ex: 23,70 ÷ 3)</div>
+  `);
+}
+function calcPress(k){
+  const disp = document.getElementById('calc-disp');
+  if(k==='C'){ calcExpr=''; }
+  else if(k==='='){
+    try{
+      const safe = calcExpr.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/,/g,'.');
+      const val = Function('"use strict";return ('+safe+')')();
+      calcExpr = (Math.round(val*100)/100).toString().replace('.',',');
+    }catch(e){ calcExpr='Erro'; }
+  } else { calcExpr += k; }
+  disp.textContent = calcExpr || '0';
+}
+
+/* =========================================================================
+   BUSCA GLOBAL
+   ========================================================================= */
+function openSearch(){
+  showSheet('🔍 Buscar', `
+    <input type="text" id="gs-input" placeholder="Buscar produto, lista..." oninput="globalSearch(this.value)" style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);margin-bottom:12px;">
+    <div id="gs-results"></div>
+  `);
+  setTimeout(()=>document.getElementById('gs-input')?.focus(),150);
+}
+function globalSearch(q){
+  q=q.trim().toLowerCase();
+  const res = document.getElementById('gs-results');
+  if(!q){ res.innerHTML=''; return; }
+  const prods = state.products.filter(p=>p.name.toLowerCase().includes(q)).slice(0,8);
+  const lists = state.lists.filter(l=>l.name.toLowerCase().includes(q)).slice(0,5);
+  let html='';
+  if(prods.length) html += `<div class="section-title">Produtos</div><div class="card">${prods.map(p=>`<div class="item-row" onclick="closeSheet();quickAddProduct('${p.id}')"><div class="item-main"><div class="item-name">${escapeHtml(p.name)}</div><div class="item-sub">${p.category}</div></div><div>➕</div></div>`).join('')}</div>`;
+  if(lists.length) html += `<div class="section-title">Listas</div><div class="card">${lists.map(l=>`<div class="item-row" onclick="closeSheet();openList('${l.id}')"><div class="item-main"><div class="item-name">${escapeHtml(l.name)}</div></div></div>`).join('')}</div>`;
+  if(!prods.length && !lists.length) html = `<div class="empty">Nada encontrado.</div>`;
+  res.innerHTML = html;
+}
+
+/* =========================================================================
+   SHEET / MODAL HELPERS
+   ========================================================================= */
+function showSheet(title, bodyHtml){
+  closeSheet();
+  const ov = document.createElement('div');
+  ov.className='overlay'; ov.id='active-overlay';
+  ov.onclick = (e)=>{ if(e.target===ov) closeSheet(); };
+  ov.innerHTML = `<div class="sheet"><div class="sheet-handle"></div>
+    <div class="sheet-head"><h2>${title}</h2><button class="icon-btn" onclick="closeSheet()">✕</button></div>
+    ${bodyHtml}
+  </div>`;
+  document.body.appendChild(ov);
+}
+function closeSheet(){
+  const ov = document.getElementById('active-overlay');
+  if(ov) ov.remove();
+}
+
+/* =========================================================================
+   UTIL
+   ========================================================================= */
+function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function escapeAttr(s){ return escapeHtml(s); }
+function capitalize(s){ return s ? s.charAt(0).toUpperCase()+s.slice(1) : s; }
+
+/* =========================================================================
+   SAUDAÇÃO + RELÓGIO
+   ========================================================================= */
+function getGreeting(){
+  const h = new Date().getHours();
+  if(h < 5) return 'Boa madrugada';
+  if(h < 12) return 'Bom dia';
+  if(h < 18) return 'Boa tarde';
+  return 'Boa noite';
+}
+function updateClock(){
+  const el = document.getElementById('clock-time');
+  if(!el) return;
+  el.textContent = new Date().toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+}
+
+/* =========================================================================
+   PIN DE ACESSO (desbloqueio e alteração)
+   ========================================================================= */
+let pinBuffer = '';
+let pinMode = 'unlock'; // unlock | set | confirm
+let pinTemp = '';
+
+function renderPinDots(containerId){
+  const dots = document.getElementById(containerId || 'pin-dots');
+  if(!dots) return;
+  dots.innerHTML = '';
+  for(let i = 0; i < 4; i++){
+    const d = document.createElement('div');
+    d.className = 'pin-dot' + (i < pinBuffer.length ? ' on' : '');
+    dots.appendChild(d);
+  }
+}
+function pinKey(k){
+  if(pinBuffer.length >= 4) return;
+  pinBuffer += k;
+  renderPinDots('pin-dots');
+  if(pinBuffer.length === 4) setTimeout(pinSubmit, 180);
+}
+function pinClear(){
+  pinBuffer = pinBuffer.slice(0, -1);
+  renderPinDots('pin-dots');
+}
+function pinSubmit(){
+  if(pinBuffer.length < 4){ toast('Digite 4 dígitos'); return; }
+  if(pinMode === 'unlock'){
+    if(pinBuffer === state.settings.pin){
+      document.getElementById('pin-screen').classList.add('hidden');
+      pinBuffer = '';
+      renderPinDots('pin-dots');
+      enterApp();
+    } else {
+      toast('PIN incorreto');
+      pinBuffer = '';
+      renderPinDots('pin-dots');
+      document.getElementById('pin-message').textContent = 'PIN incorreto. Tente novamente.';
+    }
+  } else if(pinMode === 'set'){
+    pinTemp = pinBuffer;
+    pinBuffer = '';
+    pinMode = 'confirm';
+    renderPinDots('pin-dots');
+    document.getElementById('pin-message').textContent = 'Confirme o novo PIN';
+  } else if(pinMode === 'confirm'){
+    if(pinBuffer === pinTemp){
+      state.settings.pin = pinBuffer;
+      save();
+      document.getElementById('pin-screen').classList.add('hidden');
+      pinBuffer = ''; pinTemp = ''; pinMode = 'unlock';
+      renderPinDots('pin-dots');
+      toast('PIN definido com sucesso');
+      if(currentTab === 'settings') renderSettings();
+    } else {
+      toast('PINs não coincidem');
+      pinBuffer = ''; pinTemp = ''; pinMode = 'set';
+      renderPinDots('pin-dots');
+      document.getElementById('pin-message').textContent = 'Digite o novo PIN (4 dígitos)';
+    }
+  }
+}
+function pinForgot(){
+  if(confirm('Isso remove o bloqueio por PIN deste aparelho. Continuar?')){
+    state.settings.pin = '';
+    save();
+    document.getElementById('pin-screen').classList.add('hidden');
+    pinBuffer = ''; pinMode = 'unlock';
+    renderPinDots('pin-dots');
+    toast('PIN removido');
+    if(currentTab === 'settings') renderSettings();
+    else enterApp();
+  }
+}
+function openPinSetup(){
+  if(state.settings.pin){
+    showSheet('PIN de acesso', `
+      <p style="font-size:14px;color:var(--ink-soft);margin:0 0 16px;">O PIN está ativo. Escolha uma opção:</p>
+      <button class="btn btn-primary btn-block" onclick="closeSheet();startSetPin()">Alterar PIN</button>
+      <button class="btn btn-danger btn-block" style="margin-top:10px" onclick="closeSheet();removePin()">Remover PIN</button>
+    `);
+  } else {
+    startSetPin();
+  }
+}
+function startSetPin(){
+  pinMode = 'set';
+  pinBuffer = '';
+  pinTemp = '';
+  document.getElementById('pin-message').textContent = 'Digite o novo PIN (4 dígitos)';
+  renderPinDots('pin-dots');
+  document.getElementById('pin-screen').classList.remove('hidden');
+}
+function removePin(){
+  if(confirm('Remover o PIN de acesso?')){
+    state.settings.pin = '';
+    save();
+    toast('PIN removido');
+    renderSettings();
+  }
+}
+function showPinScreen(){
+  pinMode = 'unlock';
+  pinBuffer = '';
+  document.getElementById('pin-message').textContent = 'Digite seu PIN para entrar';
+  renderPinDots('pin-dots');
+  document.getElementById('pin-screen').classList.remove('hidden');
+}
+
+/* =========================================================================
+   ONBOARDING (splash → nome → PIN)
+   ========================================================================= */
+let obPinBuffer = '';
+let obPinTemp = '';
+let obPinStep = 'enter'; // enter | confirm
+
+function startOnboardingFlow(){
+  document.getElementById('splash').classList.add('hidden');
+  document.getElementById('onboard').classList.remove('hidden');
+  document.getElementById('ob-title').textContent = getGreeting() + '!';
+  document.getElementById('ob-subtitle').textContent = 'Como podemos te chamar?';
+  document.getElementById('ob-step-name').classList.remove('hidden');
+  document.getElementById('ob-step-pin').classList.add('hidden');
+  setTimeout(() => document.getElementById('ob-username')?.focus(), 200);
+}
+function obGoToPin(){
+  const name = (document.getElementById('ob-username').value || '').trim();
+  if(!name){ toast('Digite seu nome'); return; }
+  state.settings.userName = name;
+  save();
+  document.getElementById('ob-step-name').classList.add('hidden');
+  document.getElementById('ob-step-pin').classList.remove('hidden');
+  document.getElementById('ob-title').textContent = 'Olá, ' + name + '!';
+  document.getElementById('ob-subtitle').textContent = 'Crie um PIN de 4 dígitos';
+  obPinBuffer = '';
+  obPinTemp = '';
+  obPinStep = 'enter';
+  renderObPinDots();
+  document.getElementById('ob-pin-msg').textContent = 'Digite o PIN';
+}
+function renderObPinDots(){
+  const dots = document.getElementById('ob-pin-dots');
+  if(!dots) return;
+  dots.innerHTML = '';
+  for(let i = 0; i < 4; i++){
+    const d = document.createElement('div');
+    d.className = 'pin-dot' + (i < obPinBuffer.length ? ' on' : '');
+    dots.appendChild(d);
+  }
+}
+function obPinKey(k){
+  if(obPinBuffer.length >= 4) return;
+  obPinBuffer += k;
+  renderObPinDots();
+  if(obPinBuffer.length === 4) setTimeout(obPinConfirm, 180);
+}
+function obPinClear(){
+  obPinBuffer = obPinBuffer.slice(0, -1);
+  renderObPinDots();
+}
+function obPinConfirm(){
+  if(obPinBuffer.length < 4){ toast('Digite 4 dígitos'); return; }
+  if(obPinStep === 'enter'){
+    obPinTemp = obPinBuffer;
+    obPinBuffer = '';
+    obPinStep = 'confirm';
+    renderObPinDots();
+    document.getElementById('ob-pin-msg').textContent = 'Confirme o PIN';
+  } else {
+    if(obPinBuffer === obPinTemp){
+      state.settings.pin = obPinBuffer;
+      state.onboarded = true;
+      save();
+      document.getElementById('onboard').classList.add('hidden');
+      toast('Tudo pronto, ' + (state.settings.userName || '') + '!');
+      enterApp();
+    } else {
+      toast('PINs não coincidem');
+      obPinBuffer = '';
+      obPinTemp = '';
+      obPinStep = 'enter';
+      renderObPinDots();
+      document.getElementById('ob-pin-msg').textContent = 'Digite o PIN novamente';
+    }
+  }
+}
+function enterApp(){
+  document.getElementById('splash')?.classList.add('hidden');
+  document.getElementById('onboard')?.classList.add('hidden');
+  document.getElementById('pin-screen')?.classList.add('hidden');
+  document.querySelector('.bottomnav')?.classList.remove('hidden');
+  document.getElementById('fab')?.classList.remove('hidden');
+  goTo('home');
+}
+
+/* =========================================================================
+   CONFIGURAÇÕES EXTRAS (nome + fonte)
+   ========================================================================= */
+function saveUserName(){
+  const n = document.getElementById('cfg-name').value.trim();
+  state.settings.userName = n;
+  save();
+  toast(n ? 'Nome salvo: ' + n : 'Nome removido');
+  if(currentTab === 'home') renderHome();
+}
+function changeFont(val){
+  state.settings.fontFamily = val || 'system';
+  save();
+  applyTheme();
+  toast('Fonte atualizada');
+}
+
+/* =========================================================================
+   INIT
+   ========================================================================= */
+function init(){
+  loadState();
+  applyTheme();
+  updateClock();
+  setInterval(updateClock, 1000);
+  // escuta mudança de preferência do sistema (tema automático)
+  if(window.matchMedia){
+    try {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+        if(state.settings.theme === 'auto') applyTheme();
+      });
+    } catch(e){}
+  }
+  // esconde navegação até entrar
+  document.querySelector('.bottomnav')?.classList.add('hidden');
+  document.getElementById('fab')?.classList.add('hidden');
+  document.querySelectorAll('#app .view').forEach(v => v.classList.add('hidden'));
+
+  if(!state.onboarded || !state.settings.userName){
+    // primeiro uso: splash com nome do app
+    document.getElementById('splash').classList.remove('hidden');
+  } else if(state.settings.pin){
+    showPinScreen();
+  } else {
+    enterApp();
+  }
+}
+init();
+</script>
+</body>
+</html>
